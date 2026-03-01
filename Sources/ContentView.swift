@@ -4740,7 +4740,7 @@ struct ContentView: View {
     }
 
     private func openWorkspacePullRequestsInConfiguredBrowser() -> Bool {
-        guard let workspace = tabManager.selectedWorkspace else { return false }
+        guard let workspace = tabManager.selectedWorkspaceForUserAction() else { return false }
         let pullRequests = workspace.sidebarPullRequestsInDisplayOrder()
         guard !pullRequests.isEmpty else { return false }
 
